@@ -72,6 +72,14 @@ jobs:
       - name: Gradle
         uses: gradle/actions/setup-gradle@v4
 
+      - name: Generate debug signing key
+        run: |
+          keytool -genkeypair -v -keystore debug-key.jks \
+            -storepass FCL-Debug -alias FCL-Debug \
+            -keypass FCL-Debug -keyalg RSA -keysize 2048 \
+            -validity 10000 \
+            -dname "CN=UnrealNoob Debug, OU=Android, O=UnrealNoob, C=US"
+
       - name: Build APK
         run: |
           chmod +x gradlew
