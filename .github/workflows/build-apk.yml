@@ -1,0 +1,85 @@
+name: Build APK
+
+# Полная сборка: 1) мод «Add mods» (JDK 21) -> assets, 2) APK лаунчера (JDK 17).
+# Запуск: вкладка Actions -> Build APK -> Run workflow. Готовый APK лежит в Artifacts.
+on:
+  workflow_dispatch:
+    inputs:
+      arch:
+        description: "Архитектура (arm64 — почти все современные телефоны)"
+        type: choice
+        default: arm64
+        options: [arm64, arm, x86_64, x86, all]
+      variant:
+        description: "Вариант сборки"
+        type: choice
+        default: Debug
+        options: [Debug, Release]
+  push:
+    branches: [main, master]
+
+concurrency:
+  group: build-apk-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ARCH: ${{ inputs.arch || 'arm64' }}
+      VARIANT: ${{ inputs.variant || 'Debug' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/lib/android/sdk/ndk/2* || true
+          df -h /
+
+      # --- 1. Мод UnrealAddMods (Fabric Loom требует JDK 21) ---
+      - name: JDK 21
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+
+      - name: Build UnrealAddMods
+        working-directory: UnrealAddMods
+        run: |
+          chmod +x gradlew
+          ./gradlew build --no-daemon
+          JAR=$(ls build/libs/unrealnoob-addmods-*.jar | grep -v -e sources -e dev | head -n1)
+          test -f "$JAR"
+          mkdir -p ../FCL/src/main/assets/unrealnoob
+          cp "$JAR" ../FCL/src/main/assets/unrealnoob/unrealnoob-addmods.jar
+          ls -la ../FCL/src/main/assets/unrealnoob
+
+      # --- 2. APK лаунчера (AGP 8.13 требует JDK 17) ---
+      - name: JDK 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Android SDK / NDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: >-
+            platform-tools platforms;android-35 build-tools;35.0.0
+            ndk;27.0.12077973 cmake;3.18.1
+
+      - name: Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Build APK
+        run: |
+          chmod +x gradlew
+          ./gradlew ":FCL:assemble${VARIANT}" -Darch="${ARCH}" --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: UnrealNoob-${{ env.VARIANT }}-${{ env.ARCH }}
+          path: FCL/build/outputs/apk/**/*.apk
+          if-no-files-found: error

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="default_theme_color">#8B3DFF</color>
+    <color name="default_theme_color_dark">#8B3DFF</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="ui_bg_color">#40F4F4F4</color>
+    <color name="right_menu_color">#80F4F4F4</color>
+    <color name="icon_background_color">#FFFFFF</color>
+    <color name="primary_text">#0E0E0E</color>
+    <!-- 原 FCLLibrary 模块颜色（模块已并入 FCL） -->
+    <color name="dialog_background">#F4F4F4</color>
+
+    <!-- Unrealnoob Launcher palette (light mode variants; dark variants live in values-night) -->
+    <color name="unreal_left_menu">#F20B0720</color>
+    <color name="unreal_panel">#E6EFE6FF</color>
+    <color name="unreal_card">#33FFFFFF</color>
+    <color name="unreal_stroke">#FF5B2BC4</color>
+    <color name="unreal_neon">#FFB26CFF</color>
+    <color name="unreal_play_top">#FF9C55FF</color>
+    <color name="unreal_play_bottom">#FF6A24E0</color>
+    <color name="unreal_online">#FF3DDC6A</color>
+    <color name="cutscene_bg">#FF0E0420</color>
+</resources>

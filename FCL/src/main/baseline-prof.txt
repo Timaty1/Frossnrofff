@@ -1,0 +1,29 @@
+# Unrealnoob: baseline-профиль. AGP компилирует его в baseline.prof, ART заранее компилирует горячий код:
+# быстрее холодный старт лаунчера и плавнее прокрутка списков/переходы между экранами.
+HSPLcom/tungsten/fcl/FCLApp;-><init>()V
+HSPLcom/tungsten/fcl/FCLApp;->**(**)**
+HSPLcom/tungsten/fcl/activity/SplashActivity;->**(**)**
+HSPLcom/tungsten/fcl/activity/MainActivity;->**(**)**
+HSPLcom/tungsten/fcl/activity/JVMActivity;->**(**)**
+HSPLcom/tungsten/fcl/setting/**;->**(**)**
+HSPLcom/tungsten/fcl/ui/**;->**(**)**
+HSPLcom/tungsten/fcl/control/**;->**(**)**
+HSPLcom/tungsten/fcllibrary/component/**;->**(**)**
+HSPLcom/tungsten/fclauncher/FCLauncher;->**(**)**
+HSPLcom/tungsten/fclauncher/bridge/**;->**(**)**
+HSPLcom/mio/ui/**;->**(**)**
+HSPLcom/mio/manager/**;->**(**)**
+HSPLcom/mio/util/**;->**(**)**
+Lcom/tungsten/fcl/FCLApp;
+Lcom/tungsten/fcl/activity/SplashActivity;
+Lcom/tungsten/fcl/activity/MainActivity;
+Lcom/tungsten/fcl/activity/JVMActivity;
+Lcom/tungsten/fcl/setting/**;
+Lcom/tungsten/fcl/ui/**;
+Lcom/tungsten/fcl/control/**;
+Lcom/tungsten/fcllibrary/component/**;
+Lcom/tungsten/fclauncher/FCLauncher;
+Lcom/tungsten/fclauncher/bridge/**;
+Lcom/mio/ui/**;
+Lcom/mio/manager/**;
+Lcom/mio/util/**;

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="primary_text">#FFFFFF</color>
+    <!-- 原 FCLLibrary 模块颜色（模块已并入 FCL） -->
+    <color name="dialog_background">#1A1030</color>
+    <color name="ui_bg_color">#B3120A24</color>
+    <color name="right_menu_color">#E60F0820</color>
+
+    <!-- Unrealnoob Launcher palette (dark) -->
+    <color name="unreal_left_menu">#F20B0720</color>
+    <color name="unreal_panel">#E60F0820</color>
+    <color name="unreal_card">#4D2A1560</color>
+    <color name="unreal_stroke">#FF6A35E0</color>
+</resources>

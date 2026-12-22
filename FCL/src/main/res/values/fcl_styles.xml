@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- FCLSpinner 下拉弹窗的窗口过渡（ListPopupWindow.setAnimationStyle） -->
+    <style name="FCLSpinnerPopupAnimation">
+        <item name="android:windowEnterAnimation">@anim/fcl_spinner_popup_enter</item>
+        <item name="android:windowExitAnimation">@anim/fcl_spinner_popup_exit</item>
+    </style>
+
+    <!-- Unrealnoob: кнопка-чип переключателя фона (Snow / End / Minecraft) -->
+    <style name="UnrealBgChip">
+        <item name="android:background">@drawable/bg_unreal_chip</item>
+        <item name="android:clickable">true</item>
+        <item name="android:focusable">true</item>
+        <item name="android:fontFamily">@font/pixelify_sans</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:paddingHorizontal">2dp</item>
+        <item name="android:stateListAnimator">@xml/anim_scale</item>
+        <item name="android:textColor">@color/unreal_chip_text</item>
+        <item name="android:textStyle">bold</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">7sp</item>
+        <item name="autoSizeMaxTextSize">12sp</item>
+        <item name="autoSizeStepGranularity">0.5sp</item>
+    </style>
+</resources>

@@ -1,0 +1,12 @@
+# Скопируйте в local.properties (файл в .gitignore).
+# Android Studio создаёт sdk.dir сам; при сборке из консоли укажите вручную.
+sdk.dir=/путь/к/Android/Sdk
+
+# JDK 21 нужен только для сборки мода «Add mods» (UnrealAddMods).
+# java21.home=/путь/к/jdk-21
+
+# Необязательно: ключи API и пароль своего keystore.
+# curse.api.key=
+# oauth.api.key=
+# pwd=
+# arch=arm64
